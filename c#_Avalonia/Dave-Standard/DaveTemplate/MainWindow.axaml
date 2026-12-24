@@ -1,0 +1,101 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:data="clr-namespace:DaveTemplate.Data"
+        xmlns:local="clr-namespace:DaveTemplate"
+        x:Class="DaveTemplate.MainWindow"
+        Title="Logbook" Width="1000" Height="620" MinWidth="720" MinHeight="420"
+        Icon="/icon.png" WindowStartupLocation="CenterScreen">
+
+    <!--
+        +===========+=================================================+
+        | [search]  |  content panel (scrolls)                        |
+        |  item   T |                                                 |
+        |  item   T +=================================================+
+        |  sidebar  | [sb][new]     status note  [dropdown][desc] | [gear][sun] |  toolbar
+        |  (250)    +=================================================+
+        |           |  input box (Enter = add, Shift+Enter = newline)  |
+        +===========+=================================================+
+        Panels float on WindowBrush with a 10px gutter. No header, no status bar.
+        This frame is ONE example layout. New apps may use any panel arrangement, pages, or
+        elements from the other templates (DESIGN_NOTES.md section 0a).
+    -->
+    <Grid Name="Root" ColumnDefinitions="260,*" RowDefinitions="*,Auto,Auto">
+
+        <!-- ================= SIDEBAR ================= -->
+        <Border Name="Sidebar" Grid.RowSpan="3" Classes="panel" Margin="10,10,0,10">
+            <Grid RowDefinitions="Auto,*">
+                <TextBox Name="Search" Margin="10,10,10,0" PlaceholderText="Search logs" />
+                <ListBox Name="LogList" Grid.Row="1" Margin="5,4,5,10">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="data:Log">
+                            <Grid ColumnDefinitions="*,Auto" Background="Transparent">
+                                <Grid.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Rename" Click="Rename_Click" />
+                                        <MenuItem Header="Export as text…" Click="Export_Click" />
+                                    </ContextMenu>
+                                </Grid.ContextMenu>
+                                <TextBlock Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,6" />
+                                <Button Grid.Column="1" Classes="icon row" Tag="trash-2"
+                                        ToolTip.Tip="Delete (click twice)" Click="Trash_Click" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Name="ListEmpty" Grid.Row="1" Classes="muted" Margin="14,8"
+                           Text="No logs yet. Ctrl+N starts one." IsVisible="False" />
+            </Grid>
+        </Border>
+
+        <!-- ================= CONTENT ================= -->
+        <Border Grid.Column="1" Classes="panel" Margin="10,10,10,0">
+            <ScrollViewer Name="ContentScroll" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="14,12,14,12">
+                    <TextBlock Name="LogTitle" Classes="heading" />
+                    <TextBlock Name="LogDescription" Classes="muted" />
+                    <TextBlock Name="ContentEmpty" Classes="muted" Margin="0,12,0,0" />
+                    <ItemsControl Name="Entries">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="local:EntryView">
+                                <StackPanel Margin="0,12,0,0">
+                                    <TextBlock Classes="note" Text="{Binding When}" />
+                                    <TextBlock Classes="strong" Text="{Binding Text}" Margin="0,2,0,2" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Classes="link" Content="Copy" Click="CopyEntry_Click" />
+                                        <Button Classes="link muted" Content="Delete" Click="DeleteEntry_Click" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- ================= TOOLBAR ================= -->
+        <!-- left: navigation + create | middle: status note | right: context controls | app controls -->
+        <Border Grid.Row="1" Grid.Column="1" Classes="panel" Margin="10">
+            <DockPanel Margin="6">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <Button Name="SidebarButton" Classes="icon" Tag="panel-left" Click="ToggleSidebar_Click" Margin="0,0,2,0" />
+                    <Button Classes="icon" Tag="square-pen" ToolTip.Tip="New log (Ctrl+N)" Click="NewLog_Click" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ComboBox Name="SortBox" Width="150" Margin="0,0,4,0" VerticalAlignment="Center">
+                        <ComboBoxItem Content="Newest first" />
+                        <ComboBoxItem Content="Oldest first" />
+                    </ComboBox>
+                    <Button Classes="icon" Tag="scroll-text" ToolTip.Tip="Log description" Click="Description_Click" />
+                    <Border Classes="divider" />
+                    <Button Classes="icon" Tag="settings" ToolTip.Tip="Settings (Ctrl+,)" Click="Settings_Click" Margin="0,0,2,0" />
+                    <Button Name="ThemeButton" Classes="icon" Tag="sun" Click="Theme_Click" />
+                </StackPanel>
+                <TextBlock Name="StatusNote" Classes="muted" HorizontalAlignment="Right"
+                           VerticalAlignment="Center" Margin="8,0" TextWrapping="NoWrap" />
+            </DockPanel>
+        </Border>
+
+        <!-- ================= INPUT ================= -->
+        <TextBox Name="Input" Grid.Row="2" Grid.Column="1" Classes="area" Margin="10,0,10,10" />
+    </Grid>
+</Window>

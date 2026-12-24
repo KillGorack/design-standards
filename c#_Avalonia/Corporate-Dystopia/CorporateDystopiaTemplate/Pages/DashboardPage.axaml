@@ -1,0 +1,99 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:CorporateDystopiaTemplate.Theme"
+             x:Class="CorporateDystopiaTemplate.Pages.DashboardPage">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="0,0,8,0" ColumnDefinitions="*,16,*,16,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+
+            <!-- heading -->
+            <DockPanel Grid.ColumnSpan="5" Margin="0,0,0,24">
+                <Button DockPanel.Dock="Right" Content="New record" Width="140" VerticalAlignment="Center" Click="NewRecord_Click" />
+                <StackPanel>
+                    <TextBlock Classes="h1" Text="Dashboard" />
+                    <TextBlock Classes="weak" Text="Key numbers for your area at a glance." />
+                </StackPanel>
+            </DockPanel>
+
+            <!-- banner -->
+            <Border Name="Banner" Grid.Row="1" Grid.ColumnSpan="5" Classes="notification info" Margin="0,0,0,16">
+                <DockPanel>
+                    <ui:Icon Kind="info" Size="16" Foreground="{DynamicResource InfoBrush}" Margin="0,0,12,0" VerticalAlignment="Center" />
+                    <Button DockPanel.Dock="Right" Classes="icon" Tag="x" FontSize="12" Width="28" Height="28" Click="CloseBanner_Click" />
+                    <TextBlock Classes="body" VerticalAlignment="Center"
+                               Text="Data refreshed from the plant system at 06:00. Next sync tonight." />
+                </DockPanel>
+            </Border>
+
+            <!-- KPI tiles -->
+            <Border Grid.Row="2" Grid.Column="0" Classes="card" Padding="24">
+                <StackPanel>
+                    <TextBlock Classes="label" Foreground="{DynamicResource TextWeakerBrush}" Text="Open requests" />
+                    <TextBlock Classes="h1" Text="128" Margin="0,4" />
+                    <Label Classes="tag primary" Content="+12 this week" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Row="2" Grid.Column="2" Classes="card" Padding="24">
+                <StackPanel>
+                    <TextBlock Classes="label" Foreground="{DynamicResource TextWeakerBrush}" Text="On time" />
+                    <TextBlock Classes="h1" Text="86 %" Margin="0,4" />
+                    <Label Classes="tag success" Content="+3.1 % vs last month" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Row="2" Grid.Column="4" Classes="card" Padding="24">
+                <StackPanel>
+                    <TextBlock Classes="label" Foreground="{DynamicResource TextWeakerBrush}" Text="Overdue" />
+                    <TextBlock Classes="h1" Text="7" Margin="0,4" />
+                    <Label Classes="tag danger" Content="+2 since yesterday" />
+                </StackPanel>
+            </Border>
+
+            <!-- chart -->
+            <Border Grid.Row="3" Grid.ColumnSpan="3" Classes="card" Margin="0,16,0,16">
+                <StackPanel>
+                    <TextBlock Classes="h3" Text="Requests by plant" />
+                    <Canvas Name="Chart" Height="220" Margin="0,16,0,0" ClipToBounds="True" />
+                </StackPanel>
+            </Border>
+
+            <!-- job -->
+            <Border Grid.Row="3" Grid.Column="4" Classes="card" Margin="0,16,0,16">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock Classes="h3" Text="Export job" />
+                        <TextBlock Classes="weak" Text="Build the weekly report file." />
+                        <ProgressBar Name="JobBar" Maximum="1" Margin="0,24,0,8" />
+                        <TextBlock Name="JobText" Classes="meta" Text="Idle" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,24,0,0">
+                        <Button Classes="secondary" Content="Reset" Click="Reset_Click" Margin="0,0,12,0" />
+                        <Button Content="Run" Click="Run_Click" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- tabs -->
+            <Border Grid.Row="4" Grid.ColumnSpan="5" Classes="card" Padding="24">
+                <TabControl>
+                    <TabItem Header="Activity">
+                        <ItemsControl Name="Activity">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <StackPanel Orientation="Horizontal" Margin="0,2">
+                                        <ui:Icon Kind="check" Size="14" Foreground="{DynamicResource SuccessBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                        <TextBlock Classes="body" Text="{Binding}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </TabItem>
+                    <TabItem Header="Notes">
+                        <TextBox Classes="area" Height="120" Text="Free-form notes. Saved with the record." />
+                    </TabItem>
+                    <TabItem Header="Help">
+                        <TextBlock Classes="weak" Text="Questions? Contact the tool owner. Press Ctrl+Q to quit." />
+                    </TabItem>
+                </TabControl>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

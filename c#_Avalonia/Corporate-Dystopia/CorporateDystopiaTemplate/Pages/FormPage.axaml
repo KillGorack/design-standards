@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CorporateDystopiaTemplate.Pages.FormPage">
+    <!-- Form card: H2 sections, 3/2-column fields, options, note, actions -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Border Classes="card" Padding="40" Margin="0,0,8,0">
+            <StackPanel>
+                <TextBlock Classes="h1" Text="New record" />
+                <TextBlock Classes="weak" Margin="0,8,0,0" Text="Fill in the details below. Fields marked * are required." />
+
+                <!-- Details -->
+                <TextBlock Classes="h2" Text="Details" Margin="0,40,0,16" />
+                <Grid ColumnDefinitions="*,16,*,16,*">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Classes="label" Text="Plant" />
+                        <ComboBox Name="Plant" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Classes="label" Text="Category" />
+                        <ComboBox Name="Category" SelectedIndex="0">
+                            <ComboBoxItem Content="General" /><ComboBoxItem Content="Hardware" />
+                            <ComboBoxItem Content="Software" /><ComboBoxItem Content="Other" />
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Classes="label">Due date (MM/DD/YYYY)<Run Classes="required" Text=" *" /></TextBlock>
+                        <TextBox Name="Due" PlaceholderText="MM/DD/YYYY" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Contact -->
+                <TextBlock Classes="h2" Text="Contact" Margin="0,40,0,16" />
+                <Grid ColumnDefinitions="2*,16,*">
+                    <StackPanel>
+                        <TextBlock Classes="label">Name<Run Classes="required" Text=" *" /></TextBlock>
+                        <TextBox Name="NameBox" PlaceholderText="Jane Doe" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Classes="label" Text="Email" />
+                        <TextBox Name="Email" PlaceholderText="jane.doe@example.com" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Options -->
+                <TextBlock Classes="h2" Text="Options" Margin="0,40,0,16" />
+                <UniformGrid Columns="2">
+                    <CheckBox Content="Notify requester" IsChecked="True" Margin="0,8" />
+                    <CheckBox Content="Add to weekly report" IsChecked="True" Margin="0,8" />
+                    <CheckBox Content="Needs approval" Margin="0,8" />
+                    <CheckBox Content="Confidential" Margin="0,8" />
+                </UniformGrid>
+                <DockPanel Margin="0,16,0,0">
+                    <CheckBox Name="Active" DockPanel.Dock="Right" Classes="toggle" Content="Active" IsChecked="True" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Classes="label" Text="Priority" VerticalAlignment="Center" Margin="0,0,24,0" />
+                        <RadioButton Name="PrioLow" Content="Low" GroupName="Priority" />
+                        <RadioButton Name="PrioMed" Content="Medium" GroupName="Priority" IsChecked="True" />
+                        <RadioButton Name="PrioHigh" Content="High" GroupName="Priority" />
+                    </StackPanel>
+                </DockPanel>
+                <TextBlock Classes="label" Margin="0,24,0,8"
+                           Text="{Binding #Qty.Value, StringFormat='Quantity: {0:0}'}" />
+                <Slider Name="Qty" Minimum="0" Maximum="20" Value="5" IsSnapToTickEnabled="True" TickFrequency="1" />
+
+                <!-- Note -->
+                <TextBlock Classes="h2" Text="Additional note" Margin="0,40,0,16" />
+                <TextBox Name="Note" Classes="area" />
+
+                <TextBlock Name="Error" Foreground="{DynamicResource DangerBrush}" FontSize="12" Margin="0,12,0,0" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+                    <Button Classes="secondary" Content="Cancel" Click="Clear_Click" Margin="0,0,16,0" Width="110" />
+                    <Button Content="Save" Click="Save_Click" Width="120" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>

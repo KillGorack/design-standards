@@ -1,0 +1,42 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "c#_Avalonia", "c#_Avalonia", "{D448CF95-DC89-EA16-46E8-E38421594AF6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Dave-Standard", "Dave-Standard", "{1EC14EBE-190A-E8F3-B820-F9D19E0D76A5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DaveTemplate", "c#_Avalonia\Dave-Standard\DaveTemplate\DaveTemplate.csproj", "{BF6F9F9F-CE2F-7AEE-D08E-8DD164AA88BD}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Corporate-Dystopia", "Corporate-Dystopia", "{FF695F22-2681-B451-D02F-21678B5874AC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CorporateDystopiaTemplate", "c#_Avalonia\Corporate-Dystopia\CorporateDystopiaTemplate\CorporateDystopiaTemplate.csproj", "{22737EE5-A43C-F938-0784-9DE5EDA92009}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BF6F9F9F-CE2F-7AEE-D08E-8DD164AA88BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BF6F9F9F-CE2F-7AEE-D08E-8DD164AA88BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BF6F9F9F-CE2F-7AEE-D08E-8DD164AA88BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BF6F9F9F-CE2F-7AEE-D08E-8DD164AA88BD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{22737EE5-A43C-F938-0784-9DE5EDA92009}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22737EE5-A43C-F938-0784-9DE5EDA92009}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22737EE5-A43C-F938-0784-9DE5EDA92009}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22737EE5-A43C-F938-0784-9DE5EDA92009}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{1EC14EBE-190A-E8F3-B820-F9D19E0D76A5} = {D448CF95-DC89-EA16-46E8-E38421594AF6}
+		{BF6F9F9F-CE2F-7AEE-D08E-8DD164AA88BD} = {1EC14EBE-190A-E8F3-B820-F9D19E0D76A5}
+		{FF695F22-2681-B451-D02F-21678B5874AC} = {D448CF95-DC89-EA16-46E8-E38421594AF6}
+		{22737EE5-A43C-F938-0784-9DE5EDA92009} = {FF695F22-2681-B451-D02F-21678B5874AC}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5B1CE80E-3C72-4D4B-A8CD-1BAF60626298}
+	EndGlobalSection
+EndGlobal

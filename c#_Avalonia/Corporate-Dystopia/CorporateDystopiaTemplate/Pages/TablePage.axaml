@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:CorporateDystopiaTemplate.Theme"
+             xmlns:data="clr-namespace:CorporateDystopiaTemplate.Data"
+             x:Class="CorporateDystopiaTemplate.Pages.TablePage">
+    <!-- Filterable table like the web AG Grid example: toolbar + striped grid + status tags + row delete -->
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <StackPanel Margin="0,0,0,24">
+            <TextBlock Classes="h1" Text="All records" />
+            <TextBlock Classes="weak" Text="Search, filter, and manage records." />
+        </StackPanel>
+
+        <DockPanel Grid.Row="1" Margin="0,0,0,16">
+            <TextBox Name="Search" Width="280" PlaceholderText="Search name or ID" />
+            <ComboBox Name="StatusFilter" Width="180" Margin="12,0,0,0" />
+            <TextBlock Name="Count" Classes="meta" VerticalAlignment="Center" HorizontalAlignment="Right" />
+        </DockPanel>
+
+        <Border Grid.Row="2" Classes="card" Padding="8,0,8,8">
+            <DataGrid Name="Grid" x:DataType="data:RecordItem">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="*" />
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="3*" />
+                    <DataGridTextColumn Header="Plant" Binding="{Binding Plant}" Width="*" />
+                    <DataGridTemplateColumn Header="Status" Width="1.3*" SortMemberPath="Status">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="data:RecordItem">
+                                <Label Classes="tag" Content="{Binding Status}" ui:TagKind.Kind="{Binding StatusTag}" Margin="12,0" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Qty" Binding="{Binding Qty}" Width="*" />
+                    <DataGridTextColumn Header="Due" Binding="{Binding Due, StringFormat='{}{0:MM/dd/yyyy}'}" Width="1.4*" />
+                    <DataGridTemplateColumn Width="Auto">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="data:RecordItem">
+                                <Button Classes="tertiary danger" Content="Delete" Height="28" Margin="12,0" Click="Delete_Click" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

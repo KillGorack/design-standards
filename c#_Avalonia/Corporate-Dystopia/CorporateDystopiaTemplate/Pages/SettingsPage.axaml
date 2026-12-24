@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:CorporateDystopiaTemplate.Pages"
+             x:Class="CorporateDystopiaTemplate.Pages.SettingsPage">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,8,0">
+            <Border Classes="card">
+                <StackPanel>
+                    <TextBlock Classes="h2" Text="Appearance" Margin="0,0,0,24" />
+                    <Grid ColumnDefinitions="160,220">
+                        <TextBlock Classes="label" Text="Theme" VerticalAlignment="Center" Margin="0" />
+                        <ComboBox Name="ThemeBox" Grid.Column="1">
+                            <ComboBoxItem Content="Light" />
+                            <ComboBoxItem Content="Dark" />
+                        </ComboBox>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Classes="h2" Text="Brand palette" Margin="0,0,0,16" />
+                    <ItemsControl Name="Swatches">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="local:Swatch">
+                                <StackPanel Width="126" Margin="0,0,16,16">
+                                    <Border Height="40" CornerRadius="4" Background="{Binding Brush}"
+                                            BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" />
+                                    <TextBlock Classes="meta" Text="{Binding Hex}" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
