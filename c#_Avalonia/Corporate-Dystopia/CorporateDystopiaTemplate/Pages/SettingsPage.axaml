@@ -19,7 +19,7 @@
 
             <Border Classes="card" Margin="0,16,0,0">
                 <StackPanel>
-                    <TextBlock Classes="h2" Text="Brand palette" Margin="0,0,0,16" />
+                    <TextBlock Classes="h2" Text="Palette" Margin="0,0,0,16" />
                     <ItemsControl Name="Swatches">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>

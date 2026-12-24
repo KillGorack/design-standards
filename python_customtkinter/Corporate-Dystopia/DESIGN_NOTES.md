@@ -35,13 +35,13 @@ Use `C["token"]` (light/dark pairs that switch automatically) for all UI chrome.
 | `success` / `warning` / `danger` / `info` | #0A7A2D / #B75E00 / #D01628 / #1477BD | Feedback text and icons |
 | `*_weak` variants | pastel | Tag and banner backgrounds |
 
-`BRAND[...]` is the brand palette: a gray ramp (#232323 base), a blue ramp (#00418C base), then
+`PALETTE[...]` is the palette: a gray ramp (#232323 base), a blue ramp (#00418C base), then
 Terracotta, Cornflower and the other accents.
 Use it **only** for charts (`CHART_SERIES` order), launcher tile accents, and illustrations.
-Buttons use `primary` (#003C80), not BRAND.
+Buttons use `primary` (#003C80), not PALETTE.
 
 ## 3. Type, spacing, shape
-- `font("h1"|"h2"|"h3"|"body"|"body_b"|"label"|"small"|"brand")`, sizes in px: 28/20/16/14/14/12/12/18.
+- `font("h1"|"h2"|"h3"|"body"|"body_b"|"label"|"small"|"product")`, sizes in px: 28/20/16/14/14/12/12/18.
 - Field labels sit **above** inputs, in bold `label` style. Required fields get a **red asterisk**
   (`field_label(..., required=True)`).
 - Spacing uses this scale only: `SP[100]`=4, `SP[200]`=8, `SP[300]`=12, `SP[400]`=16,
@@ -112,7 +112,7 @@ by design.
 | New record | One card form: H2 sections, 3- and 2-column fields, options, note | data entry |
 | All records | Toolbar (search + filter) + striped table + tags + row delete | lists and grids |
 | Directory | **Master/detail**: list on left, edit card on right | managing people or items |
-| Appearance | Settings rows + brand palette swatches | settings |
+| Appearance | Settings rows + palette swatches | settings |
 
 ## 7. Behavior rules
 - Every action gives feedback through `app.status(msg, level)`.
@@ -156,11 +156,11 @@ by design.
 
 ## Changelog
 - **v0.4** (2026-12-11): renamed from GROUP-UI to Corporate Dystopia. Gray header and blue `primary`;
-  brand palette rows 1–2 are a gray and a blue ramp; Verdana / DejaVu Sans; Lucide PNG icons
+  palette rows 1–2 are a gray and a blue ramp; Verdana / DejaVu Sans; Lucide PNG icons
   (stroke 1.25) instead of the Segoe icon font; grayscale launcher photo. Launcher tiles are drawn
   into the photo (see-through glass, clean corners). Runs on Linux.
 - **v0.3** (2026-10-16): custom image-based `toggle`, 2px radio and secondary-button borders,
   header avatar removed, gotchas section added.
-- **v0.2** (2026-10-16): new tokens, brand palette, header and side nav,
+- **v0.2** (2026-10-16): new tokens, palette, header and side nav,
   launcher, master/detail page, custom select, tags, banners, and tabs.
 - **v0.1** (2026-10-16): first generic draft (superseded).

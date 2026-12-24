@@ -51,7 +51,7 @@ C# Avalonia, Corporate Dystopia:
 | `c#_Avalonia` | v0.4, implemented (`CorporateDystopiaTemplate/`) | v0.3, implemented (`DaveTemplate/`) |
 
 ## Corporate Dystopia palette
-- Brand palette: gray ramp (#232323), blue ramp (#00418C), and accents (`BRAND` in `corporate_dystopia_theme.py`)
+- Palette: gray ramp (#232323), blue ramp (#00418C), and accents (`PALETTE` in `corporate_dystopia_theme.py`)
 
 ## Adding a new stack or theme
 1. Create `<language>_<framework>/<THEME>/` with a `DESIGN_NOTES.md` and, when built, a runnable template.

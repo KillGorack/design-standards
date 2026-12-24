@@ -12,12 +12,12 @@ apps look like one family whatever they're built in.
 ```
 CorporateDystopiaTemplate/
 ├── CorporateDystopiaTemplate.csproj   Avalonia 12, Fluent base theme, DataGrid
-├── App.axaml(.cs)           merges Colors + Brand, then FluentTheme + DataGrid theme + CorporateDystopia
+├── App.axaml(.cs)           merges Colors + Palette, then FluentTheme + DataGrid theme + CorporateDystopia
 ├── MainWindow.axaml(.cs)    shell: header, top nav, side nav, page host, status bar, launcher
 │                            ← edit AppName / AppTagline / ShowLauncher / Sections here
 ├── Styles/
 │   ├── Colors.axaml         theme tokens: Light and Dark ThemeDictionaries (same keys), plus Fluent overrides
-│   ├── Brand.axaml          brand palette + glass brushes (fixed)
+│   ├── Palette.axaml        palette + glass brushes (fixed)
 │   └── CorporateDystopia.axaml        every control style (do not edit per app)
 ├── Theme/ThemeHelpers.cs    Icons (names + loader), Icon control, PillCornerConverter, TagKind, ThemeManager
 ├── Pages/                   Dashboard, Form, Table, Directory (master/detail), Settings
@@ -63,7 +63,7 @@ Reference sources:
 
 ## 2. Color tokens → resource keys
 Use `{DynamicResource ...}` for anything that should follow a light/dark switch.
-Use `StaticResource` only for brand-fixed colors.
+Use `StaticResource` only for the fixed palette colors.
 
 | XAML key (Brush) | Python token | Light | Dark | Use |
 |------------------|--------------|-------|------|-----|
@@ -88,25 +88,25 @@ Use `StaticResource` only for brand-fixed colors.
 | `DangerBrush` / `DangerWeakBrush` | `danger` / `_weak` | #D01628 / #FFDBDB | #F2595A / #432627 | Errors, delete |
 | `InfoBrush` / `InfoWeakBrush` | `info` / `_weak` | #1477BD / #CCE6F9 | #489EDB / #21323E | Info banners |
 
-**Brand palette (fixed, `StaticResource`)**. Use it only for charts,
+**Palette (fixed, `StaticResource`)**. Use it only for charts,
 accent strips and illustrations:
 
 ```xml
 <!-- Neutrals (gray) -->
-<Color x:Key="BrandEerieBlack">#232323</Color>   <Color x:Key="BrandMineShaft">#383838</Color>
-<Color x:Key="BrandBoulder">#797979</Color>  <Color x:Key="BrandQuickSilver">#A6A6A6</Color>
-<Color x:Key="BrandAlto">#D2D2D2</Color>      <Color x:Key="BrandMercury">#E8E8E8</Color>
+<Color x:Key="EerieBlack">#232323</Color>   <Color x:Key="MineShaft">#383838</Color>
+<Color x:Key="Boulder">#797979</Color>  <Color x:Key="QuickSilver">#A6A6A6</Color>
+<Color x:Key="Alto">#D2D2D2</Color>      <Color x:Key="Mercury">#E8E8E8</Color>
 <!-- Blue ramp -->
-<Color x:Key="BrandCongressBlue">#00418C</Color>       <Color x:Key="BrandAzure">#3367A3</Color>
-<Color x:Key="BrandCeruleanFrost">#668DBA</Color>  <Color x:Key="BrandPoloBlue">#99B3D1</Color>
-<Color x:Key="BrandPeriwinkle">#CCD9E8</Color> <Color x:Key="BrandCatskillWhite">#E5ECF3</Color>
+<Color x:Key="CongressBlue">#00418C</Color>       <Color x:Key="Azure">#3367A3</Color>
+<Color x:Key="CeruleanFrost">#668DBA</Color>  <Color x:Key="PoloBlue">#99B3D1</Color>
+<Color x:Key="Periwinkle">#CCD9E8</Color> <Color x:Key="CatskillWhite">#E5ECF3</Color>
 <!-- Accents -->
-<Color x:Key="BrandTerracotta">#E67364</Color> <Color x:Key="BrandYellowOrange">#FAAA3B</Color>
-<Color x:Key="BrandCorvette">#FAD2AA</Color>   <Color x:Key="BrandCornflower">#8CBDE6</Color>
-<Color x:Key="BrandViola">#C882BE</Color>      <Color x:Key="BrandSoap">#DCCDF0</Color>
+<Color x:Key="Terracotta">#E67364</Color> <Color x:Key="YellowOrange">#FAAA3B</Color>
+<Color x:Key="Corvette">#FAD2AA</Color>   <Color x:Key="Cornflower">#8CBDE6</Color>
+<Color x:Key="Viola">#C882BE</Color>      <Color x:Key="Soap">#DCCDF0</Color>
 <!-- Signal -->
-<Color x:Key="BrandMonza">#DA0B1E</Color>      <Color x:Key="BrandLightningYellow">#FCCD22</Color>
-<Color x:Key="BrandApple">#63A844</Color>      <Color x:Key="BrandLime">#C1FE06</Color>
+<Color x:Key="Monza">#DA0B1E</Color>      <Color x:Key="LightningYellow">#FCCD22</Color>
+<Color x:Key="Apple">#63A844</Color>      <Color x:Key="Lime">#C1FE06</Color>
 ```
 Chart series order: Congress Blue, Yellow Orange, Cornflower, Terracotta, Viola, Boulder, Cerulean Frost,
 Apple, Corvette, Soap.
@@ -117,7 +117,7 @@ Apple, Corvette, Soap.
 - Icons are Lucide PNGs (`Icons/`, 96×96 white, stroke 1.25, ISC licence) drawn as opacity masks by `ui:Icon`, so they take
   any colour. They replace the Segoe Fluent icon font, which only exists on Windows.
 - Sizes (≈ px at 100%): H1 28 Bold, H2 20 Bold, H3 16 Bold, Body 14,
-  Label 12 Bold, Small 12, Brand 18 Bold. TextBlock classes: `h1`, `h2`, `h3`, `body`, `label`, `meta`.
+  Label 12 Bold, Small 12, Product 18 Bold. TextBlock classes: `h1`, `h2`, `h3`, `body`, `label`, `meta`.
 - Spacing scale: 4 · 8 · 12 · 16 · 24 · 32 · 40. Card padding 32–40, section gap 40, field gap 16.
 - Corners: inputs 4, cards and dialogs 8, buttons are pills (`CornerRadius` = Height/2, i.e. 18 at 36 high).
 - Control height 36. Header 64. Side nav 260 wide, items 52 high.
@@ -133,7 +133,7 @@ Status bar (optional): dot + message ... clock
 - Top nav = sections; side nav = pages in the current section. This is one window with swapped
   content (a `ContentControl` bound to the current page/view).
 - **Launcher** (optional) is a full-window home screen: grayscale hero photo with the
-  `#40171717 → #B3171717` gradient overlay and 2×2 glass tiles with a 4px brand accent strip.
+  `#40171717 → #B3171717` gradient overlay and 2×2 glass tiles with a 4px palette accent strip.
   Avalonia does real transparency, so `GlassFillBrush` (gray base, 55%) works natively.
 - **Master/detail:** 300 left column (Add button, search, filter, list) with an edit Card on the right.
 - Dialogs: `WindowStartupLocation=CenterOwner`, `CanResize=False`, `ShowInTaskbar=False`,
@@ -168,7 +168,7 @@ Button order: secondary left, primary far right; Delete is a red tertiary button
   Slider, ScrollBar). The template's ComboBox, CheckBox, RadioButton, ProgressBar, TabControl and others are
   ControlThemes for the same reason.
 - `StaticResource` is resolved once, so it won't follow a theme swap. Use `DynamicResource` for
-  every themed brush. Brand colors can stay static.
+  every themed brush. Palette colors can stay static.
 - **Look resources up on `Application.Current`** when a page isn't attached to a window yet; `FindResource`
   on a detached control returns nothing.
 - **`TabControl` scrolls the page** to the selected tab when it is shown again. The template sets
@@ -203,11 +203,11 @@ Button order: secondary left, primary far right; Delete is a red tertiary button
   sort-icon gap (`DataGridSortIconMinWidth` 0); disabled icon buttons show a gray icon, not a gray disc;
   ConfirmDialog messages wrap.
 - **v0.4** (2026-12-11): renamed from GROUP-UI to Corporate Dystopia. Gray header and blue `primary`;
-  brand palette rows 1–2 are a gray and a blue ramp; Verdana / DejaVu Sans; icons at stroke 1.25;
+  palette rows 1–2 are a gray and a blue ramp; Verdana / DejaVu Sans; icons at stroke 1.25;
   grayscale launcher photo.
 - **v0.3** (2026-12-11): ported from WPF to Avalonia (WPF removed). Runs on Linux. Lucide icons replace
   the Segoe icon font; underline tabs are the only tab look; tooltips and the ComboBox chevron are styled.
 - **v0.2.1** (2026-10-22): ComboBox honors `DisplayMemberPath`; TextBox padding no longer applied twice.
 - **v0.2** (2026-10-16): runnable template `CorporateDystopiaTemplate/`: full control styles, light/dark
   dictionaries, shell with launcher, five pages, ConfirmDialog, snapshot tool.
-- **v0.1** (2026-10-16): notes started. Token mapping, brand palette XAML, control spec.
+- **v0.1** (2026-10-16): notes started. Token mapping, palette XAML, control spec.

@@ -52,7 +52,7 @@
         </Border>
 
         <!-- ================= LAUNCHER (overlay) ================= -->
-        <Grid Name="LauncherPanel" Grid.RowSpan="3" Background="{StaticResource BrandEerieBlackBrush}">
+        <Grid Name="LauncherPanel" Grid.RowSpan="3" Background="{StaticResource EerieBlackBrush}">
             <Image Source="/Assets/Images/hero.png" Stretch="UniformToFill" />
             <Rectangle>
                 <Rectangle.Fill>
@@ -66,43 +66,43 @@
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                 <TextBlock Name="LauncherTitle" Text="Product name" FontSize="32" FontWeight="Bold" Foreground="White"
                            HorizontalAlignment="Center" />
-                <TextBlock Name="LauncherTagline" Text="Tagline" FontSize="14" Foreground="{StaticResource BrandAltoBrush}"
+                <TextBlock Name="LauncherTagline" Text="Tagline" FontSize="14" Foreground="{StaticResource AltoBrush}"
                            HorizontalAlignment="Center" Margin="0,4,0,40" />
-                <!-- Tiles: Tag = section key. Accent strip uses a brand color. -->
+                <!-- Tiles: Tag = section key. Accent strip uses a palette color. -->
                 <UniformGrid Columns="2">
                     <Button Classes="tile" Tag="overview" Click="Tile_Click">
                         <Grid ColumnDefinitions="4,*">
-                            <Rectangle Fill="{StaticResource BrandCornflowerBrush}" RadiusX="2" RadiusY="2" />
+                            <Rectangle Fill="{StaticResource CornflowerBrush}" RadiusX="2" RadiusY="2" />
                             <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="Dashboard" FontSize="18" FontWeight="Bold" Foreground="White" />
-                                <TextBlock Text="Key numbers and recent activity" FontSize="12" Foreground="{StaticResource BrandAltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                                <TextBlock Text="Key numbers and recent activity" FontSize="12" Foreground="{StaticResource AltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
                             </StackPanel>
                         </Grid>
                     </Button>
                     <Button Classes="tile" Tag="records" Click="Tile_Click">
                         <Grid ColumnDefinitions="4,*">
-                            <Rectangle Fill="{StaticResource BrandTerracottaBrush}" RadiusX="2" RadiusY="2" />
+                            <Rectangle Fill="{StaticResource TerracottaBrush}" RadiusX="2" RadiusY="2" />
                             <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="Records" FontSize="18" FontWeight="Bold" Foreground="White" />
-                                <TextBlock Text="Create, search, and manage records" FontSize="12" Foreground="{StaticResource BrandAltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                                <TextBlock Text="Create, search, and manage records" FontSize="12" Foreground="{StaticResource AltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
                             </StackPanel>
                         </Grid>
                     </Button>
                     <Button Classes="tile" Tag="people" Click="Tile_Click">
                         <Grid ColumnDefinitions="4,*">
-                            <Rectangle Fill="{StaticResource BrandYellowOrangeBrush}" RadiusX="2" RadiusY="2" />
+                            <Rectangle Fill="{StaticResource YellowOrangeBrush}" RadiusX="2" RadiusY="2" />
                             <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="People" FontSize="18" FontWeight="Bold" Foreground="White" />
-                                <TextBlock Text="Directory of direct reports" FontSize="12" Foreground="{StaticResource BrandAltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                                <TextBlock Text="Directory of direct reports" FontSize="12" Foreground="{StaticResource AltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
                             </StackPanel>
                         </Grid>
                     </Button>
                     <Button Classes="tile" Tag="settings" Click="Tile_Click">
                         <Grid ColumnDefinitions="4,*">
-                            <Rectangle Fill="{StaticResource BrandViolaBrush}" RadiusX="2" RadiusY="2" />
+                            <Rectangle Fill="{StaticResource ViolaBrush}" RadiusX="2" RadiusY="2" />
                             <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="Settings" FontSize="18" FontWeight="Bold" Foreground="White" />
-                                <TextBlock Text="Appearance and preferences" FontSize="12" Foreground="{StaticResource BrandAltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                                <TextBlock Text="Appearance and preferences" FontSize="12" Foreground="{StaticResource AltoBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
                             </StackPanel>
                         </Grid>
                     </Button>

@@ -9,12 +9,12 @@ public record Swatch(string Hex, IBrush Brush);
 
 public partial class SettingsPage : UserControl, IPage
 {
-    private static readonly string[] BrandKeys =
+    private static readonly string[] PaletteKeys =
     [
-        "BrandEerieBlack", "BrandMineShaft", "BrandBoulder", "BrandQuickSilver", "BrandAlto", "BrandMercury",
-        "BrandCongressBlue", "BrandAzure", "BrandCeruleanFrost", "BrandPoloBlue", "BrandPeriwinkle", "BrandCatskillWhite",
-        "BrandTerracotta", "BrandYellowOrange", "BrandCorvette", "BrandCornflower", "BrandViola", "BrandSoap",
-        "BrandMonza", "BrandLightningYellow", "BrandApple", "BrandLime",
+        "EerieBlack", "MineShaft", "Boulder", "QuickSilver", "Alto", "Mercury",
+        "CongressBlue", "Azure", "CeruleanFrost", "PoloBlue", "Periwinkle", "CatskillWhite",
+        "Terracotta", "YellowOrange", "Corvette", "Cornflower", "Viola", "Soap",
+        "Monza", "LightningYellow", "Apple", "Lime",
     ];
 
     private bool _syncing;
@@ -22,7 +22,7 @@ public partial class SettingsPage : UserControl, IPage
     public SettingsPage()
     {
         InitializeComponent();
-        Swatches.ItemsSource = BrandKeys.Select(k =>
+        Swatches.ItemsSource = PaletteKeys.Select(k =>
         {
             var c = Application.Current!.FindResource(k) is Color col ? col : Colors.Transparent;
             return new Swatch($"#{c.R:X2}{c.G:X2}{c.B:X2}", new SolidColorBrush(c));

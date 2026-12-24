@@ -9,9 +9,9 @@ namespace CorporateDystopiaTemplate.Pages;
 
 public partial class DashboardPage : UserControl
 {
-    // Chart series order = brand palette CHART_SERIES (same as Python template)
+    // Chart series order = palette CHART_SERIES (same as Python template)
     private static readonly string[] Series =
-        ["BrandCongressBlue", "BrandYellowOrange", "BrandCornflower", "BrandTerracotta", "BrandViola", "BrandBoulder"];
+        ["CongressBlue", "YellowOrange", "Cornflower", "Terracotta", "Viola", "Boulder"];
 
     private readonly (string Label, int Value)[] _data =
         [("PLT-A", 42), ("PLT-B", 31), ("PLT-C", 27), ("PLT-D", 18), ("PLT-E", 10)];

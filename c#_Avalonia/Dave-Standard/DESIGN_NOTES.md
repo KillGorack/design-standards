@@ -57,7 +57,7 @@ toggling window buttons · remembered settings · the standard shortcuts that ap
 - **Any element from the other templates** (Corporate Dystopia: forms with field labels, tables with striped
   rows and tags, KPI/stat tiles, charts, progress, master/detail, dialogs) can be used. Build it from
   Dave tokens and components: `panel` instead of `card`, `Hover` for stripes and selection, neutral
-  `Button`, `muted` labels, and brand-free charts using `Syn*` and `Link`/`Success`/`Error` colors.
+  `Button`, `muted` labels, and plain charts using `Syn*` and `Link`/`Success`/`Error` colors.
 
 When an app needs an element that isn't in `Dave.axaml`/`DaveTheme.cs` yet, add it there (not in the
 app) so the next project gets it too, and note it in the changelog.

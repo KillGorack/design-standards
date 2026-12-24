@@ -88,7 +88,7 @@ class ScrollPage(BasePage):
 # SAMPLE PAGES  — replace with real ones
 # =============================================================================
 class BarChart(ctk.CTkCanvas):
-    """Minimal bar chart drawn with brand series colors. Data: list of (label, value)."""
+    """Minimal bar chart drawn with palette series colors. Data: list of (label, value)."""
 
     def __init__(self, master, data, height=220):
         super().__init__(master, height=height, highlightthickness=0, bd=0)
@@ -582,10 +582,10 @@ class SettingsPage(ScrollPage):
 
         swatch = ui.Card(self.inner)
         swatch.grid(row=1, column=0, sticky="ew", pady=SP[400])
-        ui.headline(swatch.body, "Brand palette", "h2").grid(row=0, column=0, sticky="w", pady=(0, SP[400]))
+        ui.headline(swatch.body, "Palette", "h2").grid(row=0, column=0, sticky="w", pady=(0, SP[400]))
         grid = ctk.CTkFrame(swatch.body, fg_color="transparent")
         grid.grid(row=1, column=0, sticky="w")
-        for i, hexv in enumerate(ui.BRAND.values()):
+        for i, hexv in enumerate(ui.PALETTE.values()):
             cell = ctk.CTkFrame(grid, fg_color="transparent")
             cell.grid(row=i // 6, column=i % 6, padx=(0, SP[400]), pady=(0, SP[400]), sticky="w")
             ctk.CTkFrame(cell, width=110, height=40, corner_radius=ui.RADIUS_S, fg_color=hexv,
@@ -611,10 +611,10 @@ SECTIONS = {
 # Launcher (home screen) tiles: (title, description, accent, section_key).
 # Set LAUNCHER = None to open straight into the first section.
 LAUNCHER = [
-    ("Dashboard", "Key numbers and recent activity", ui.BRAND["cornflower"], "overview"),
-    ("Records", "Create, search, and manage records", ui.BRAND["terracotta"], "records"),
-    ("People", "Directory of direct reports", ui.BRAND["yellow_orange"], "people"),
-    ("Settings", "Appearance and preferences", ui.BRAND["viola"], "settings"),
+    ("Dashboard", "Key numbers and recent activity", ui.PALETTE["cornflower"], "overview"),
+    ("Records", "Create, search, and manage records", ui.PALETTE["terracotta"], "records"),
+    ("People", "Directory of direct reports", ui.PALETTE["yellow_orange"], "people"),
+    ("Settings", "Appearance and preferences", ui.PALETTE["viola"], "settings"),
 ]
 HERO_IMAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "hero.png")
 

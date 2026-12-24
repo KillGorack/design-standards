@@ -57,12 +57,12 @@ C = {
 }
 
 # =============================================================================
-# BRAND PALETTE  — fixed values, same in light & dark.
-# UI chrome uses C[...] above; use BRAND for charts, illustrations, highlights.
+# PALETTE  — fixed values, same in light & dark.
+# UI chrome uses C[...] above; use PALETTE for charts, illustrations, highlights.
 # The first two rows are a gray ramp and a blue ramp.
-# Buttons and links use C["primary"], not BRAND.
+# Buttons and links use C["primary"], not PALETTE.
 # =============================================================================
-BRAND = {
+PALETTE = {
     # neutrals (gray)
     "eerie_black":     "#232323",
     "mine_shaft":      "#383838",
@@ -84,7 +84,7 @@ BRAND = {
     "cornflower":      "#8CBDE6",
     "viola":           "#C882BE",
     "soap":            "#DCCDF0",
-    # signal (brand) — for UI feedback prefer C["danger"/"warning"/"success"]
+    # signal colors — for UI feedback prefer C["danger"/"warning"/"success"]
     "monza":           "#DA0B1E",
     "lightning_yellow": "#FCCD22",
     "apple":           "#63A844",
@@ -92,7 +92,7 @@ BRAND = {
 }
 
 # Categorical order for charts/series (distinct hues first, then tints).
-CHART_SERIES = [BRAND[k] for k in (
+CHART_SERIES = [PALETTE[k] for k in (
     "congress_blue", "yellow_orange", "cornflower", "terracotta", "viola",
     "boulder", "cerulean_frost", "apple", "corvette", "soap",
 )]
@@ -127,7 +127,7 @@ TYPE = {   # name: (size_px, weight)
     "body_b": (14, "bold"),
     "label":  (12, "bold"),     # field labels (above inputs)
     "small":  (12, "normal"),   # meta, status, table header
-    "brand":  (18, "bold"),     # product name in header
+    "product": (18, "bold"),    # product name in header
 }
 
 
@@ -724,7 +724,7 @@ class Header(ctk.CTkFrame):
         self.grid_propagate(False)
         self.grid_rowconfigure(0, weight=1)
         self.grid_columnconfigure(1, weight=1)
-        ctk.CTkLabel(self, text=product_name, font=font("brand"), text_color=C["text_inverse"]
+        ctk.CTkLabel(self, text=product_name, font=font("product"), text_color=C["text_inverse"]
                      ).grid(row=0, column=0, padx=(SP[600], SP[800]), sticky="w")
         self.nav = ctk.CTkFrame(self, fg_color="transparent")
         self.nav.grid(row=0, column=2, sticky="nse")
@@ -766,8 +766,8 @@ class Header(ctk.CTkFrame):
 class Launcher(ctk.CTkFrame):
     """Full-window home screen: hero image + dark gradient, centered title, glass tiles.
 
-    tiles: list of (title, description, accent_hex, command). Use BRAND accents, e.g.
-           BRAND["cornflower"], BRAND["terracotta"], BRAND["yellow_orange"], BRAND["viola"].
+    tiles: list of (title, description, accent_hex, command). Use PALETTE accents, e.g.
+           PALETTE["cornflower"], PALETTE["terracotta"], PALETTE["yellow_orange"], PALETTE["viola"].
     image_path: optional background photo; falls back to a dark gray gradient.
     Everything is drawn on one canvas: tiles are composited into the photo (real see-through
     glass with smooth corners), because Tk widgets can't be transparent.
@@ -776,7 +776,7 @@ class Launcher(ctk.CTkFrame):
     GLASS = (0x23, 0x23, 0x23, 140)          # eerie_black at 55%
     GLASS_HOVER = (0x38, 0x38, 0x38, 191)    # mine_shaft at 75%
     BORDER = (255, 255, 255, 64)             # white at 25%
-    BORDER_HOVER = BRAND["cerulean_frost"]
+    BORDER_HOVER = PALETTE["cerulean_frost"]
     TILE_W, TILE_H, GAP, RADIUS = 320, 110, 16, 10
     EXIT = 40
     COLUMNS = 2
@@ -784,7 +784,7 @@ class Launcher(ctk.CTkFrame):
 
     def __init__(self, master, title: str, subtitle: str, tiles, image_path: str | None = None,
                  on_exit=None):
-        super().__init__(master, corner_radius=0, fg_color=BRAND["eerie_black"])
+        super().__init__(master, corner_radius=0, fg_color=PALETTE["eerie_black"])
         self._image_path = image_path
         self._title, self._subtitle = title, subtitle
         self._tiles = list(tiles)
@@ -792,7 +792,7 @@ class Launcher(ctk.CTkFrame):
         self._images = []           # keeps PhotoImages alive
         self._size = (0, 0)
         self._job = None
-        self.cv = ctk.CTkCanvas(self, highlightthickness=0, bd=0, bg=BRAND["eerie_black"])
+        self.cv = ctk.CTkCanvas(self, highlightthickness=0, bd=0, bg=PALETTE["eerie_black"])
         self.cv.place(x=0, y=0, relwidth=1, relheight=1)
         self.cv.bind("<Configure>", self._on_resize)
 
@@ -816,8 +816,8 @@ class Launcher(ctk.CTkFrame):
             except OSError:
                 img = None
         if img is None:
-            img = Image.new("RGB", (w, h), BRAND["eerie_black"])
-            ImageDraw.Draw(img).ellipse((w * 0.4, -h * 0.6, w * 1.6, h * 0.9), fill=BRAND["mine_shaft"])
+            img = Image.new("RGB", (w, h), PALETTE["eerie_black"])
+            ImageDraw.Draw(img).ellipse((w * 0.4, -h * 0.6, w * 1.6, h * 0.9), fill=PALETTE["mine_shaft"])
         overlay = Image.new("RGBA", (w, h))   # #171717 from 25% (top) to 70% (bottom)
         d = ImageDraw.Draw(overlay)
         for y in range(h):
@@ -877,7 +877,7 @@ class Launcher(ctk.CTkFrame):
         fam = font().cget("family")
         cv.create_text(w // 2, top, text=self._title, fill="#FFFFFF", anchor="n",
                        font=(fam, -int(32 * scale), "bold"))
-        cv.create_text(w // 2, top + int(48 * scale), text=self._subtitle, fill=BRAND["alto"],
+        cv.create_text(w // 2, top + int(48 * scale), text=self._subtitle, fill=PALETTE["alto"],
                        anchor="n", font=(fam, -int(14 * scale)))
         grid_w = self.COLUMNS * tw + (self.COLUMNS - 1) * gap
         x0, y0 = (w - grid_w) // 2, top + int(110 * scale)
@@ -894,7 +894,7 @@ class Launcher(ctk.CTkFrame):
             text_x, mid = tx + int(40 * scale), ty + th // 2
             cv.create_text(text_x, mid - int(4 * scale), text=title, fill="#FFFFFF", anchor="sw",
                            font=(fam, -int(18 * scale), "bold"), tags=tag)
-            cv.create_text(text_x, mid + int(4 * scale), text=desc, fill=BRAND["alto"], anchor="nw",
+            cv.create_text(text_x, mid + int(4 * scale), text=desc, fill=PALETTE["alto"], anchor="nw",
                            font=(fam, -int(12 * scale)), width=int(256 * scale), tags=tag)
             self._hotspot(tag, box, normal, hover, item, command)
         if self._on_exit:
