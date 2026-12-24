@@ -1,0 +1,128 @@
+{
+  "colors": {
+    "": {
+      "window": {
+        "light": "#bdb5a3",
+        "dark": "#262626",
+        "use": "window background, the gaps between panels"
+      },
+      "surface": {
+        "light": "#ded6c3",
+        "dark": "#171717",
+        "use": "panels: content, toolbar, sidebar, sections"
+      },
+      "panel_border": {
+        "light": "#a69d89",
+        "dark": "#333333",
+        "use": "1px stroke around every panel and text area"
+      },
+      "text": {
+        "light": "#332d24",
+        "dark": "#b1b1b1",
+        "use": "normal text, icons"
+      },
+      "text_strong": {
+        "light": "#252118",
+        "dark": "#d4d4d4",
+        "use": "headings, emphasized content (LULIM ai_text)"
+      },
+      "muted": {
+        "light": "#6b6252",
+        "dark": "#8f8f8f",
+        "use": "hints, notes, placeholders, quiet icons"
+      },
+      "bubble": {
+        "light": "#c9c0aa",
+        "dark": "#2e2e2e",
+        "use": "raised chip / chat bubble"
+      },
+      "bubble_text": {
+        "light": "#252118",
+        "dark": "#b1b1b1"
+      },
+      "error": {
+        "light": "#a33a2a",
+        "dark": "#f87171",
+        "use": "errors, armed delete, recording"
+      },
+      "success": {
+        "light": "#4d6a2c",
+        "dark": "#a3b88a",
+        "use": "ok states (LULIM syn_string)"
+      },
+      "link": {
+        "light": "#2f5d8a",
+        "dark": "#8ab4f8",
+        "use": "text links / link-buttons"
+      },
+      "rule": {
+        "light": "#b3a990",
+        "dark": "#3a3a3a",
+        "use": "1px dividers, tooltip border"
+      },
+      "button": {
+        "light": "#8c806b",
+        "dark": "#525252",
+        "use": "neutral filled buttons, checkbox fill"
+      },
+      "button_hover": {
+        "light": "#756a58",
+        "dark": "#737373"
+      },
+      "hover": {
+        "light": "#cbc2ae",
+        "dark": "#333333",
+        "use": "list/icon hover, quiet fills (LULIM list_hover)"
+      },
+      "scrollbar": {
+        "light": "#a89e8a",
+        "dark": "#404040"
+      },
+      "scrollbar_hover": {
+        "light": "#8c806b",
+        "dark": "#525252"
+      }
+    },
+    "code blocks + syntax (for apps that show code)": {
+      "code_bg": {
+        "light": "#d1c8b2",
+        "dark": "#262626"
+      },
+      "code_head": {
+        "light": "#5c5344",
+        "dark": "#9a9a9a"
+      },
+      "code_head_bg": {
+        "light": "#c3b9a1",
+        "dark": "#333333"
+      },
+      "syn_keyword": {
+        "light": "#7a3d6c",
+        "dark": "#c09bc8"
+      },
+      "syn_string": {
+        "light": "#4d6a2c",
+        "dark": "#a3b88a"
+      },
+      "syn_comment": {
+        "light": "#7d725e",
+        "dark": "#767676"
+      },
+      "syn_number": {
+        "light": "#8a5220",
+        "dark": "#d1a173"
+      },
+      "syn_builtin": {
+        "light": "#2c6863",
+        "dark": "#80b3ad"
+      },
+      "syn_func": {
+        "light": "#2f5d8a",
+        "dark": "#8eaed4"
+      }
+    }
+  },
+  "axaml_colors": {
+    "ButtonColor": "button"
+  }
+}

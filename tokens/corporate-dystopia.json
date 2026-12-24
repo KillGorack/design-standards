@@ -1,0 +1,218 @@
+{
+  "colors": {
+    "backgrounds": {
+      "canvas": {
+        "light": "#f0f1f2",
+        "dark": "#131414",
+        "use": "window bg"
+      },
+      "base": {
+        "light": "#ffffff",
+        "dark": "#1b1e1f",
+        "use": "cards, side nav, inputs"
+      },
+      "header": {
+        "light": "#232323",
+        "dark": "#222526",
+        "use": "top header bar"
+      },
+      "stripe": {
+        "light": "#f8f8f9",
+        "dark": "#282b2d",
+        "use": "zebra rows, flattened"
+      }
+    },
+    "text": {
+      "text": {
+        "light": "#1b1e1f",
+        "dark": "#ffffff"
+      },
+      "text_weak": {
+        "light": "#4c5356",
+        "dark": "#dfe2e6"
+      },
+      "text_weaker": {
+        "light": "#636a6d",
+        "dark": "#a8adb3",
+        "use": "labels, meta"
+      },
+      "text_weakest": {
+        "light": "#a8adb3",
+        "dark": "#7a8084",
+        "use": "placeholders"
+      },
+      "text_inverse": {
+        "light": "#ffffff",
+        "dark": "#ffffff",
+        "use": "on header / filled buttons"
+      },
+      "text_inverse_weak": {
+        "light": "#d2d2d2",
+        "dark": "#cccccc",
+        "use": "80% white, flattened"
+      }
+    },
+    "lines": {
+      "line": {
+        "light": "#dfe2e6",
+        "dark": "#34393b",
+        "use": "dividers, card borders"
+      },
+      "line_strong": {
+        "light": "#636a6d",
+        "dark": "#a8adb3",
+        "use": "input borders"
+      },
+      "line_inverse": {
+        "light": "#383838",
+        "dark": "#3a3d3e",
+        "use": "divider/hover on header"
+      }
+    },
+    "primary action (blue)": {
+      "primary": {
+        "light": "#003c80",
+        "dark": "#6e9cd0"
+      },
+      "primary_hover": {
+        "light": "#002d60",
+        "dark": "#318cf3"
+      },
+      "primary_pressed": {
+        "light": "#002249",
+        "dark": "#2c84ea"
+      },
+      "primary_subtle": {
+        "light": "#edf1f6",
+        "dark": "#253242",
+        "use": "flattened"
+      },
+      "disabled": {
+        "light": "#a8adb3",
+        "dark": "#7a8084"
+      },
+      "quiet_hover": {
+        "light": "#f2f2f2",
+        "dark": "#2a2d2e",
+        "use": "flattened"
+      }
+    },
+    "feedback  (basic = text/icon/fill, weak = soft background for tags/banners)": {
+      "success": {
+        "light": "#0a7a2d",
+        "dark": "#42b85a"
+      },
+      "success_weak": {
+        "light": "#dbf0de",
+        "dark": "#233a27"
+      },
+      "warning": {
+        "light": "#b75e00",
+        "dark": "#fdb453"
+      },
+      "warning_weak": {
+        "light": "#f9e6cb",
+        "dark": "#433a2b"
+      },
+      "danger": {
+        "light": "#d01628",
+        "dark": "#f2595a"
+      },
+      "danger_hover": {
+        "light": "#b50116",
+        "dark": "#f03d3e"
+      },
+      "danger_weak": {
+        "light": "#ffdbdb",
+        "dark": "#432627"
+      },
+      "info": {
+        "light": "#1477bd",
+        "dark": "#489edb"
+      },
+      "info_weak": {
+        "light": "#cce6f9",
+        "dark": "#21323e"
+      }
+    }
+  },
+  "axaml_colors": {
+    "SystemAccentColor": "primary"
+  },
+  "palette": {
+    "neutrals (gray)": {
+      "eerie_black": {
+        "value": "#232323"
+      },
+      "mine_shaft": {
+        "value": "#383838"
+      },
+      "boulder": {
+        "value": "#797979"
+      },
+      "quick_silver": {
+        "value": "#a6a6a6"
+      },
+      "alto": {
+        "value": "#d2d2d2"
+      },
+      "mercury": {
+        "value": "#e8e8e8"
+      }
+    },
+    "blue ramp": {
+      "congress_blue": {
+        "value": "#00418c"
+      },
+      "azure": {
+        "value": "#3367a3"
+      },
+      "cerulean_frost": {
+        "value": "#668dba"
+      },
+      "polo_blue": {
+        "value": "#99b3d1"
+      },
+      "periwinkle": {
+        "value": "#ccd9e8"
+      },
+      "catskill_white": {
+        "value": "#e5ecf3"
+      }
+    },
+    "accents": {
+      "terracotta": {
+        "value": "#e67364"
+      },
+      "yellow_orange": {
+        "value": "#faaa3b"
+      },
+      "corvette": {
+        "value": "#fad2aa"
+      },
+      "cornflower": {
+        "value": "#8cbde6"
+      },
+      "viola": {
+        "value": "#c882be"
+      },
+      "soap": {
+        "value": "#dccdf0"
+      }
+    },
+    "signal colors \u2014 for UI feedback prefer C[\"danger\"/\"warning\"/\"success\"]": {
+      "monza": {
+        "value": "#da0b1e"
+      },
+      "lightning_yellow": {
+        "value": "#fccd22"
+      },
+      "apple": {
+        "value": "#63a844"
+      },
+      "lime": {
+        "value": "#c1fe06"
+      }
+    }
+  }
+}

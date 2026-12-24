@@ -1,11 +1,12 @@
 <!--
-    Palette: fixed values, identical in light and dark.
+    Palette: fixed values, identical in light and dark. Generated from tokens/corporate-dystopia.json (python3 tokens/build.py).
     UI chrome uses the Colors.axaml tokens; use these for charts, accent strips, illustrations.
     The first two rows are a gray ramp and a blue ramp. Buttons use PrimaryBrush.
 -->
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <!-- generated:palette -->
     <!-- neutrals (gray) -->
     <Color x:Key="EerieBlack">#232323</Color>
     <Color x:Key="MineShaft">#383838</Color>
@@ -27,21 +28,34 @@
     <Color x:Key="Cornflower">#8CBDE6</Color>
     <Color x:Key="Viola">#C882BE</Color>
     <Color x:Key="Soap">#DCCDF0</Color>
-    <!-- signal colors; for UI feedback prefer SuccessBrush/WarningBrush/DangerBrush -->
+    <!-- signal colors — for UI feedback prefer C["danger"/"warning"/"success"] -->
     <Color x:Key="Monza">#DA0B1E</Color>
     <Color x:Key="LightningYellow">#FCCD22</Color>
     <Color x:Key="Apple">#63A844</Color>
     <Color x:Key="Lime">#C1FE06</Color>
-
     <SolidColorBrush x:Key="EerieBlackBrush" Color="{StaticResource EerieBlack}" />
     <SolidColorBrush x:Key="MineShaftBrush" Color="{StaticResource MineShaft}" />
+    <SolidColorBrush x:Key="BoulderBrush" Color="{StaticResource Boulder}" />
+    <SolidColorBrush x:Key="QuickSilverBrush" Color="{StaticResource QuickSilver}" />
     <SolidColorBrush x:Key="AltoBrush" Color="{StaticResource Alto}" />
+    <SolidColorBrush x:Key="MercuryBrush" Color="{StaticResource Mercury}" />
     <SolidColorBrush x:Key="CongressBlueBrush" Color="{StaticResource CongressBlue}" />
+    <SolidColorBrush x:Key="AzureBrush" Color="{StaticResource Azure}" />
     <SolidColorBrush x:Key="CeruleanFrostBrush" Color="{StaticResource CeruleanFrost}" />
+    <SolidColorBrush x:Key="PoloBlueBrush" Color="{StaticResource PoloBlue}" />
+    <SolidColorBrush x:Key="PeriwinkleBrush" Color="{StaticResource Periwinkle}" />
+    <SolidColorBrush x:Key="CatskillWhiteBrush" Color="{StaticResource CatskillWhite}" />
     <SolidColorBrush x:Key="TerracottaBrush" Color="{StaticResource Terracotta}" />
     <SolidColorBrush x:Key="YellowOrangeBrush" Color="{StaticResource YellowOrange}" />
+    <SolidColorBrush x:Key="CorvetteBrush" Color="{StaticResource Corvette}" />
     <SolidColorBrush x:Key="CornflowerBrush" Color="{StaticResource Cornflower}" />
     <SolidColorBrush x:Key="ViolaBrush" Color="{StaticResource Viola}" />
+    <SolidColorBrush x:Key="SoapBrush" Color="{StaticResource Soap}" />
+    <SolidColorBrush x:Key="MonzaBrush" Color="{StaticResource Monza}" />
+    <SolidColorBrush x:Key="LightningYellowBrush" Color="{StaticResource LightningYellow}" />
+    <SolidColorBrush x:Key="AppleBrush" Color="{StaticResource Apple}" />
+    <SolidColorBrush x:Key="LimeBrush" Color="{StaticResource Lime}" />
+    <!-- /generated -->
 
     <!-- glass panels over imagery (launcher) -->
     <SolidColorBrush x:Key="GlassFillBrush" Color="{StaticResource EerieBlack}" Opacity="0.55" />

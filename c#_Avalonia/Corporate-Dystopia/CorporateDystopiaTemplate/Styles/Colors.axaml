@@ -1,51 +1,49 @@
 <!--
-    Corporate Dystopia color tokens. Same names and values as python_customtkinter/Corporate-Dystopia/corporate_dystopia_theme.py:
-    Light = first value of each C[...] tuple, Dark = second. ThemeManager switches them through
+    Corporate Dystopia color tokens. The generated regions come from tokens/corporate-dystopia.json:
+    edit the JSON and run `python3 tokens/build.py`, never the colors here. ThemeManager switches them through
     Application.RequestedThemeVariant. Always reference these with {DynamicResource ...}.
 -->
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
-        <!-- backgrounds -->
-        <SolidColorBrush x:Key="CanvasBrush" Color="#F0F1F2" />
-        <SolidColorBrush x:Key="BaseBrush" Color="#FFFFFF" />
-        <SolidColorBrush x:Key="HeaderBrush" Color="#232323" />
-        <SolidColorBrush x:Key="StripeBrush" Color="#F8F8F9" />
-
-        <!-- text -->
-        <SolidColorBrush x:Key="TextBrush" Color="#1B1E1F" />
-        <SolidColorBrush x:Key="TextWeakBrush" Color="#4C5356" />
-        <SolidColorBrush x:Key="TextWeakerBrush" Color="#636A6D" />
-        <SolidColorBrush x:Key="TextWeakestBrush" Color="#A8ADB3" />
-        <SolidColorBrush x:Key="TextInverseBrush" Color="#FFFFFF" />
-        <SolidColorBrush x:Key="TextInverseWeakBrush" Color="#D2D2D2" />
-
-        <!-- lines -->
-        <SolidColorBrush x:Key="LineBrush" Color="#DFE2E6" />
-        <SolidColorBrush x:Key="LineStrongBrush" Color="#636A6D" />
-        <SolidColorBrush x:Key="LineInverseBrush" Color="#383838" />
-
-        <!-- primary action (blue) -->
-        <SolidColorBrush x:Key="PrimaryBrush" Color="#003C80" />
-        <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#002D60" />
-        <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#002249" />
-        <SolidColorBrush x:Key="PrimarySubtleBrush" Color="#EDF1F6" />
-        <SolidColorBrush x:Key="DisabledBrush" Color="#A8ADB3" />
-        <SolidColorBrush x:Key="QuietHoverBrush" Color="#F2F2F2" />
-
-        <!-- feedback -->
-        <SolidColorBrush x:Key="SuccessBrush" Color="#0A7A2D" />
-        <SolidColorBrush x:Key="SuccessWeakBrush" Color="#DBF0DE" />
-        <SolidColorBrush x:Key="WarningBrush" Color="#B75E00" />
-        <SolidColorBrush x:Key="WarningWeakBrush" Color="#F9E6CB" />
-        <SolidColorBrush x:Key="DangerBrush" Color="#D01628" />
-        <SolidColorBrush x:Key="DangerHoverBrush" Color="#B50116" />
-        <SolidColorBrush x:Key="DangerWeakBrush" Color="#FFDBDB" />
-        <SolidColorBrush x:Key="InfoBrush" Color="#1477BD" />
-        <SolidColorBrush x:Key="InfoWeakBrush" Color="#CCE6F9" />
-            <!-- Fluent keys for the controls that keep Fluent's template (TextBox, DataGrid, menus): no system blue -->
+            <!-- generated:light -->
+            <!-- backgrounds -->
+            <SolidColorBrush x:Key="CanvasBrush" Color="#F0F1F2" />
+            <SolidColorBrush x:Key="BaseBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="HeaderBrush" Color="#232323" />
+            <SolidColorBrush x:Key="StripeBrush" Color="#F8F8F9" />
+            <!-- text -->
+            <SolidColorBrush x:Key="TextBrush" Color="#1B1E1F" />
+            <SolidColorBrush x:Key="TextWeakBrush" Color="#4C5356" />
+            <SolidColorBrush x:Key="TextWeakerBrush" Color="#636A6D" />
+            <SolidColorBrush x:Key="TextWeakestBrush" Color="#A8ADB3" />
+            <SolidColorBrush x:Key="TextInverseBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="TextInverseWeakBrush" Color="#D2D2D2" />
+            <!-- lines -->
+            <SolidColorBrush x:Key="LineBrush" Color="#DFE2E6" />
+            <SolidColorBrush x:Key="LineStrongBrush" Color="#636A6D" />
+            <SolidColorBrush x:Key="LineInverseBrush" Color="#383838" />
+            <!-- primary action (blue) -->
+            <SolidColorBrush x:Key="PrimaryBrush" Color="#003C80" />
+            <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#002D60" />
+            <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#002249" />
+            <SolidColorBrush x:Key="PrimarySubtleBrush" Color="#EDF1F6" />
+            <SolidColorBrush x:Key="DisabledBrush" Color="#A8ADB3" />
+            <SolidColorBrush x:Key="QuietHoverBrush" Color="#F2F2F2" />
+            <!-- feedback  (basic = text/icon/fill, weak = soft background for tags/banners) -->
+            <SolidColorBrush x:Key="SuccessBrush" Color="#0A7A2D" />
+            <SolidColorBrush x:Key="SuccessWeakBrush" Color="#DBF0DE" />
+            <SolidColorBrush x:Key="WarningBrush" Color="#B75E00" />
+            <SolidColorBrush x:Key="WarningWeakBrush" Color="#F9E6CB" />
+            <SolidColorBrush x:Key="DangerBrush" Color="#D01628" />
+            <SolidColorBrush x:Key="DangerHoverBrush" Color="#B50116" />
+            <SolidColorBrush x:Key="DangerWeakBrush" Color="#FFDBDB" />
+            <SolidColorBrush x:Key="InfoBrush" Color="#1477BD" />
+            <SolidColorBrush x:Key="InfoWeakBrush" Color="#CCE6F9" />
             <Color x:Key="SystemAccentColor">#003C80</Color>
+            <!-- /generated -->
+            <!-- Fluent keys for the controls that keep Fluent's template (TextBox, DataGrid, menus): no system blue -->
             <StaticResource x:Key="TextControlBackground" ResourceKey="BaseBrush" />
             <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="BaseBrush" />
             <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="BaseBrush" />
@@ -79,45 +77,43 @@
             <x:Double x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundOpacity">1</x:Double>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
-        <!-- backgrounds -->
-        <SolidColorBrush x:Key="CanvasBrush" Color="#131414" />
-        <SolidColorBrush x:Key="BaseBrush" Color="#1B1E1F" />
-        <SolidColorBrush x:Key="HeaderBrush" Color="#222526" />
-        <SolidColorBrush x:Key="StripeBrush" Color="#282B2D" />
-
-        <!-- text -->
-        <SolidColorBrush x:Key="TextBrush" Color="#FFFFFF" />
-        <SolidColorBrush x:Key="TextWeakBrush" Color="#DFE2E6" />
-        <SolidColorBrush x:Key="TextWeakerBrush" Color="#A8ADB3" />
-        <SolidColorBrush x:Key="TextWeakestBrush" Color="#7A8084" />
-        <SolidColorBrush x:Key="TextInverseBrush" Color="#FFFFFF" />
-        <SolidColorBrush x:Key="TextInverseWeakBrush" Color="#CCCCCC" />
-
-        <!-- lines -->
-        <SolidColorBrush x:Key="LineBrush" Color="#34393B" />
-        <SolidColorBrush x:Key="LineStrongBrush" Color="#A8ADB3" />
-        <SolidColorBrush x:Key="LineInverseBrush" Color="#3A3D3E" />
-
-        <!-- primary action (blue) -->
-        <SolidColorBrush x:Key="PrimaryBrush" Color="#6E9CD0" />
-        <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#318CF3" />
-        <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#2C84EA" />
-        <SolidColorBrush x:Key="PrimarySubtleBrush" Color="#253242" />
-        <SolidColorBrush x:Key="DisabledBrush" Color="#7A8084" />
-        <SolidColorBrush x:Key="QuietHoverBrush" Color="#2A2D2E" />
-
-        <!-- feedback -->
-        <SolidColorBrush x:Key="SuccessBrush" Color="#42B85A" />
-        <SolidColorBrush x:Key="SuccessWeakBrush" Color="#233A27" />
-        <SolidColorBrush x:Key="WarningBrush" Color="#FDB453" />
-        <SolidColorBrush x:Key="WarningWeakBrush" Color="#433A2B" />
-        <SolidColorBrush x:Key="DangerBrush" Color="#F2595A" />
-        <SolidColorBrush x:Key="DangerHoverBrush" Color="#F03D3E" />
-        <SolidColorBrush x:Key="DangerWeakBrush" Color="#432627" />
-        <SolidColorBrush x:Key="InfoBrush" Color="#489EDB" />
-        <SolidColorBrush x:Key="InfoWeakBrush" Color="#21323E" />
-            <!-- Fluent keys for the controls that keep Fluent's template (TextBox, DataGrid, menus): no system blue -->
+            <!-- generated:dark -->
+            <!-- backgrounds -->
+            <SolidColorBrush x:Key="CanvasBrush" Color="#131414" />
+            <SolidColorBrush x:Key="BaseBrush" Color="#1B1E1F" />
+            <SolidColorBrush x:Key="HeaderBrush" Color="#222526" />
+            <SolidColorBrush x:Key="StripeBrush" Color="#282B2D" />
+            <!-- text -->
+            <SolidColorBrush x:Key="TextBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="TextWeakBrush" Color="#DFE2E6" />
+            <SolidColorBrush x:Key="TextWeakerBrush" Color="#A8ADB3" />
+            <SolidColorBrush x:Key="TextWeakestBrush" Color="#7A8084" />
+            <SolidColorBrush x:Key="TextInverseBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="TextInverseWeakBrush" Color="#CCCCCC" />
+            <!-- lines -->
+            <SolidColorBrush x:Key="LineBrush" Color="#34393B" />
+            <SolidColorBrush x:Key="LineStrongBrush" Color="#A8ADB3" />
+            <SolidColorBrush x:Key="LineInverseBrush" Color="#3A3D3E" />
+            <!-- primary action (blue) -->
+            <SolidColorBrush x:Key="PrimaryBrush" Color="#6E9CD0" />
+            <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#318CF3" />
+            <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#2C84EA" />
+            <SolidColorBrush x:Key="PrimarySubtleBrush" Color="#253242" />
+            <SolidColorBrush x:Key="DisabledBrush" Color="#7A8084" />
+            <SolidColorBrush x:Key="QuietHoverBrush" Color="#2A2D2E" />
+            <!-- feedback  (basic = text/icon/fill, weak = soft background for tags/banners) -->
+            <SolidColorBrush x:Key="SuccessBrush" Color="#42B85A" />
+            <SolidColorBrush x:Key="SuccessWeakBrush" Color="#233A27" />
+            <SolidColorBrush x:Key="WarningBrush" Color="#FDB453" />
+            <SolidColorBrush x:Key="WarningWeakBrush" Color="#433A2B" />
+            <SolidColorBrush x:Key="DangerBrush" Color="#F2595A" />
+            <SolidColorBrush x:Key="DangerHoverBrush" Color="#F03D3E" />
+            <SolidColorBrush x:Key="DangerWeakBrush" Color="#432627" />
+            <SolidColorBrush x:Key="InfoBrush" Color="#489EDB" />
+            <SolidColorBrush x:Key="InfoWeakBrush" Color="#21323E" />
             <Color x:Key="SystemAccentColor">#6E9CD0</Color>
+            <!-- /generated -->
+            <!-- Fluent keys for the controls that keep Fluent's template (TextBox, DataGrid, menus): no system blue -->
             <StaticResource x:Key="TextControlBackground" ResourceKey="BaseBrush" />
             <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="BaseBrush" />
             <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="BaseBrush" />

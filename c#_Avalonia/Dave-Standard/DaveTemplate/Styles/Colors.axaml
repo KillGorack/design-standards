@@ -1,12 +1,13 @@
 <!--
-    Dave-Standard tokens (LULIM look). Same keys and values as python_customtkinter/Dave-Standard/dave_theme.py:
-    Dark = second value of each C[...] tuple, Light = first. ThemeManager switches them through
+    Dave-Standard tokens (LULIM look). The generated regions come from tokens/dave-standard.json:
+    edit the JSON and run `python3 tokens/build.py`, never the colors here. ThemeManager switches them through
     Application.RequestedThemeVariant. Reference with {DynamicResource ...}.
 -->
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Dark">
+            <!-- generated:dark -->
             <SolidColorBrush x:Key="WindowBrush" Color="#262626" />
             <SolidColorBrush x:Key="SurfaceBrush" Color="#171717" />
             <SolidColorBrush x:Key="PanelBorderBrush" Color="#333333" />
@@ -24,7 +25,7 @@
             <SolidColorBrush x:Key="HoverBrush" Color="#333333" />
             <SolidColorBrush x:Key="ScrollbarBrush" Color="#404040" />
             <SolidColorBrush x:Key="ScrollbarHoverBrush" Color="#525252" />
-            <!-- code blocks + syntax -->
+            <!-- code blocks + syntax (for apps that show code) -->
             <SolidColorBrush x:Key="CodeBgBrush" Color="#262626" />
             <SolidColorBrush x:Key="CodeHeadBrush" Color="#9A9A9A" />
             <SolidColorBrush x:Key="CodeHeadBgBrush" Color="#333333" />
@@ -35,6 +36,7 @@
             <SolidColorBrush x:Key="SynBuiltinBrush" Color="#80B3AD" />
             <SolidColorBrush x:Key="SynFuncBrush" Color="#8EAED4" />
             <Color x:Key="ButtonColor">#525252</Color>
+            <!-- /generated -->
 
             <!-- Fluent keys for the controls that keep Fluent's template (TextBox, ToolTip, menus): no system accent -->
             <StaticResource x:Key="SystemAccentColor" ResourceKey="ButtonColor" />
@@ -80,6 +82,7 @@
             <x:Double x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundOpacity">1</x:Double>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Light">
+            <!-- generated:light -->
             <SolidColorBrush x:Key="WindowBrush" Color="#BDB5A3" />
             <SolidColorBrush x:Key="SurfaceBrush" Color="#DED6C3" />
             <SolidColorBrush x:Key="PanelBorderBrush" Color="#A69D89" />
@@ -97,7 +100,7 @@
             <SolidColorBrush x:Key="HoverBrush" Color="#CBC2AE" />
             <SolidColorBrush x:Key="ScrollbarBrush" Color="#A89E8A" />
             <SolidColorBrush x:Key="ScrollbarHoverBrush" Color="#8C806B" />
-            <!-- code blocks + syntax -->
+            <!-- code blocks + syntax (for apps that show code) -->
             <SolidColorBrush x:Key="CodeBgBrush" Color="#D1C8B2" />
             <SolidColorBrush x:Key="CodeHeadBrush" Color="#5C5344" />
             <SolidColorBrush x:Key="CodeHeadBgBrush" Color="#C3B9A1" />
@@ -108,6 +111,7 @@
             <SolidColorBrush x:Key="SynBuiltinBrush" Color="#2C6863" />
             <SolidColorBrush x:Key="SynFuncBrush" Color="#2F5D8A" />
             <Color x:Key="ButtonColor">#8C806B</Color>
+            <!-- /generated -->
 
             <!-- Fluent keys for the controls that keep Fluent's template (TextBox, ToolTip, menus): no system accent -->
             <StaticResource x:Key="SystemAccentColor" ResourceKey="ButtonColor" />

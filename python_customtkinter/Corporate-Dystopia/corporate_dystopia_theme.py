@@ -18,78 +18,83 @@ from PIL import Image, ImageDraw, ImageTk
 ICON_DIR = Path(__file__).resolve().parent / "assets" / "icons"
 
 # =============================================================================
-# COLOR TOKENS
+# COLOR TOKENS  (light, dark)
+# Generated from tokens/corporate-dystopia.json: edit the JSON, then run `python3 tokens/build.py`.
 # =============================================================================
+# generated:colors
 C = {
     # backgrounds
-    "canvas":         ("#F0F1F2", "#131414"),   # window bg
-    "base":           ("#FFFFFF", "#1B1E1F"),   # cards, side nav, inputs
-    "header":         ("#232323", "#222526"),   # top header bar
-    "stripe":         ("#F8F8F9", "#282B2D"),   # zebra rows, flattened
+    "canvas": ("#f0f1f2", "#131414"),        # window bg
+    "base": ("#ffffff", "#1b1e1f"),          # cards, side nav, inputs
+    "header": ("#232323", "#222526"),        # top header bar
+    "stripe": ("#f8f8f9", "#282b2d"),        # zebra rows, flattened
     # text
-    "text":           ("#1B1E1F", "#FFFFFF"),
-    "text_weak":      ("#4C5356", "#DFE2E6"),
-    "text_weaker":    ("#636A6D", "#A8ADB3"),   # labels, meta
-    "text_weakest":   ("#A8ADB3", "#7A8084"),   # placeholders
-    "text_inverse":   ("#FFFFFF", "#FFFFFF"),   # on header / filled buttons
-    "text_inverse_weak": ("#D2D2D2", "#CCCCCC"),  # 80% white, flattened
+    "text": ("#1b1e1f", "#ffffff"),
+    "text_weak": ("#4c5356", "#dfe2e6"),
+    "text_weaker": ("#636a6d", "#a8adb3"),   # labels, meta
+    "text_weakest": ("#a8adb3", "#7a8084"),  # placeholders
+    "text_inverse": ("#ffffff", "#ffffff"),  # on header / filled buttons
+    "text_inverse_weak": ("#d2d2d2", "#cccccc"), # 80% white, flattened
     # lines
-    "line":           ("#DFE2E6", "#34393B"),   # dividers, card borders
-    "line_strong":    ("#636A6D", "#A8ADB3"),   # input borders
-    "line_inverse":   ("#383838", "#3A3D3E"),   # divider/hover on header
+    "line": ("#dfe2e6", "#34393b"),          # dividers, card borders
+    "line_strong": ("#636a6d", "#a8adb3"),   # input borders
+    "line_inverse": ("#383838", "#3a3d3e"),  # divider/hover on header
     # primary action (blue)
-    "primary":        ("#003C80", "#6E9CD0"),
-    "primary_hover":  ("#002D60", "#318CF3"),
-    "primary_pressed":("#002249", "#2C84EA"),
-    "primary_subtle": ("#EDF1F6", "#253242"),   # flattened
-    "disabled":       ("#A8ADB3", "#7A8084"),
-    "quiet_hover":    ("#F2F2F2", "#2A2D2E"),   # flattened
+    "primary": ("#003c80", "#6e9cd0"),
+    "primary_hover": ("#002d60", "#318cf3"),
+    "primary_pressed": ("#002249", "#2c84ea"),
+    "primary_subtle": ("#edf1f6", "#253242"), # flattened
+    "disabled": ("#a8adb3", "#7a8084"),
+    "quiet_hover": ("#f2f2f2", "#2a2d2e"),   # flattened
     # feedback  (basic = text/icon/fill, weak = soft background for tags/banners)
-    "success":        ("#0A7A2D", "#42B85A"),
-    "success_weak":   ("#DBF0DE", "#233A27"),
-    "warning":        ("#B75E00", "#FDB453"),
-    "warning_weak":   ("#F9E6CB", "#433A2B"),
-    "danger":         ("#D01628", "#F2595A"),
-    "danger_hover":   ("#B50116", "#F03D3E"),
-    "danger_weak":    ("#FFDBDB", "#432627"),
-    "info":           ("#1477BD", "#489EDB"),
-    "info_weak":      ("#CCE6F9", "#21323E"),
+    "success": ("#0a7a2d", "#42b85a"),
+    "success_weak": ("#dbf0de", "#233a27"),
+    "warning": ("#b75e00", "#fdb453"),
+    "warning_weak": ("#f9e6cb", "#433a2b"),
+    "danger": ("#d01628", "#f2595a"),
+    "danger_hover": ("#b50116", "#f03d3e"),
+    "danger_weak": ("#ffdbdb", "#432627"),
+    "info": ("#1477bd", "#489edb"),
+    "info_weak": ("#cce6f9", "#21323e"),
 }
+# /generated
 
 # =============================================================================
-# PALETTE  — fixed values, same in light & dark.
+# PALETTE  — fixed values, same in light & dark. Generated from tokens/corporate-dystopia.json.
 # UI chrome uses C[...] above; use PALETTE for charts, illustrations, highlights.
 # The first two rows are a gray ramp and a blue ramp.
 # Buttons and links use C["primary"], not PALETTE.
 # =============================================================================
+# generated:palette
 PALETTE = {
     # neutrals (gray)
-    "eerie_black":     "#232323",
-    "mine_shaft":      "#383838",
-    "boulder":         "#797979",
-    "quick_silver":    "#A6A6A6",
-    "alto":            "#D2D2D2",
-    "mercury":         "#E8E8E8",
+    "eerie_black": "#232323",
+    "mine_shaft": "#383838",
+    "boulder": "#797979",
+    "quick_silver": "#a6a6a6",
+    "alto": "#d2d2d2",
+    "mercury": "#e8e8e8",
     # blue ramp
-    "congress_blue":   "#00418C",
-    "azure":           "#3367A3",
-    "cerulean_frost":  "#668DBA",
-    "polo_blue":       "#99B3D1",
-    "periwinkle":      "#CCD9E8",
-    "catskill_white":  "#E5ECF3",
+    "congress_blue": "#00418c",
+    "azure": "#3367a3",
+    "cerulean_frost": "#668dba",
+    "polo_blue": "#99b3d1",
+    "periwinkle": "#ccd9e8",
+    "catskill_white": "#e5ecf3",
     # accents
-    "terracotta":      "#E67364",
-    "yellow_orange":   "#FAAA3B",
-    "corvette":        "#FAD2AA",
-    "cornflower":      "#8CBDE6",
-    "viola":           "#C882BE",
-    "soap":            "#DCCDF0",
+    "terracotta": "#e67364",
+    "yellow_orange": "#faaa3b",
+    "corvette": "#fad2aa",
+    "cornflower": "#8cbde6",
+    "viola": "#c882be",
+    "soap": "#dccdf0",
     # signal colors — for UI feedback prefer C["danger"/"warning"/"success"]
-    "monza":           "#DA0B1E",
-    "lightning_yellow": "#FCCD22",
-    "apple":           "#63A844",
-    "lime":            "#C1FE06",
+    "monza": "#da0b1e",
+    "lightning_yellow": "#fccd22",
+    "apple": "#63a844",
+    "lime": "#c1fe06",
 }
+# /generated
 
 # Categorical order for charts/series (distinct hues first, then tints).
 CHART_SERIES = [PALETTE[k] for k in (

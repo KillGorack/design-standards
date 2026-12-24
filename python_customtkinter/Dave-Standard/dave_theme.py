@@ -28,37 +28,40 @@ HERE = Path(__file__).resolve().parent
 ICON_DIR = HERE / "icons"
 
 # =============================================================================
-# COLOR TOKENS  (light, dark), names and values from LULIM's THEMES dict
+# COLOR TOKENS  (light, dark), names and values from LULIM's THEMES dict.
+# Generated from tokens/dave-standard.json: edit the JSON, then run `python3 tokens/build.py`.
 # =============================================================================
+# generated:colors
 C = {
-    "window":        ("#bdb5a3", "#262626"),   # window background, the gaps between panels
-    "surface":       ("#ded6c3", "#171717"),   # panels: content, toolbar, sidebar, sections
-    "panel_border":  ("#a69d89", "#333333"),   # 1px stroke around every panel and text area
-    "text":          ("#332d24", "#b1b1b1"),   # normal text, icons
-    "text_strong":   ("#252118", "#d4d4d4"),   # headings, emphasized content (LULIM ai_text)
-    "muted":         ("#6b6252", "#8f8f8f"),   # hints, notes, placeholders, quiet icons
-    "bubble":        ("#c9c0aa", "#2e2e2e"),   # raised chip / chat bubble
-    "bubble_text":   ("#252118", "#b1b1b1"),
-    "error":         ("#a33a2a", "#f87171"),   # errors, armed delete, recording
-    "success":       ("#4d6a2c", "#a3b88a"),   # ok states (LULIM syn_string)
-    "link":          ("#2f5d8a", "#8ab4f8"),   # text links / link-buttons
-    "rule":          ("#b3a990", "#3a3a3a"),   # 1px dividers, tooltip border
-    "button":        ("#8c806b", "#525252"),   # neutral filled buttons, checkbox fill
-    "button_hover":  ("#756a58", "#737373"),
-    "hover":         ("#cbc2ae", "#333333"),   # list/icon hover, quiet fills (LULIM list_hover)
-    "scrollbar":     ("#a89e8a", "#404040"),
+    "window": ("#bdb5a3", "#262626"),        # window background, the gaps between panels
+    "surface": ("#ded6c3", "#171717"),       # panels: content, toolbar, sidebar, sections
+    "panel_border": ("#a69d89", "#333333"),  # 1px stroke around every panel and text area
+    "text": ("#332d24", "#b1b1b1"),          # normal text, icons
+    "text_strong": ("#252118", "#d4d4d4"),   # headings, emphasized content (LULIM ai_text)
+    "muted": ("#6b6252", "#8f8f8f"),         # hints, notes, placeholders, quiet icons
+    "bubble": ("#c9c0aa", "#2e2e2e"),        # raised chip / chat bubble
+    "bubble_text": ("#252118", "#b1b1b1"),
+    "error": ("#a33a2a", "#f87171"),         # errors, armed delete, recording
+    "success": ("#4d6a2c", "#a3b88a"),       # ok states (LULIM syn_string)
+    "link": ("#2f5d8a", "#8ab4f8"),          # text links / link-buttons
+    "rule": ("#b3a990", "#3a3a3a"),          # 1px dividers, tooltip border
+    "button": ("#8c806b", "#525252"),        # neutral filled buttons, checkbox fill
+    "button_hover": ("#756a58", "#737373"),
+    "hover": ("#cbc2ae", "#333333"),         # list/icon hover, quiet fills (LULIM list_hover)
+    "scrollbar": ("#a89e8a", "#404040"),
     "scrollbar_hover": ("#8c806b", "#525252"),
     # code blocks + syntax (for apps that show code)
-    "code_bg":       ("#d1c8b2", "#262626"),
-    "code_head":     ("#5c5344", "#9a9a9a"),
-    "code_head_bg":  ("#c3b9a1", "#333333"),
-    "syn_keyword":   ("#7a3d6c", "#c09bc8"),
-    "syn_string":    ("#4d6a2c", "#a3b88a"),
-    "syn_comment":   ("#7d725e", "#767676"),
-    "syn_number":    ("#8a5220", "#d1a173"),
-    "syn_builtin":   ("#2c6863", "#80b3ad"),
-    "syn_func":      ("#2f5d8a", "#8eaed4"),
+    "code_bg": ("#d1c8b2", "#262626"),
+    "code_head": ("#5c5344", "#9a9a9a"),
+    "code_head_bg": ("#c3b9a1", "#333333"),
+    "syn_keyword": ("#7a3d6c", "#c09bc8"),
+    "syn_string": ("#4d6a2c", "#a3b88a"),
+    "syn_comment": ("#7d725e", "#767676"),
+    "syn_number": ("#8a5220", "#d1a173"),
+    "syn_builtin": ("#2c6863", "#80b3ad"),
+    "syn_func": ("#2f5d8a", "#8eaed4"),
 }
+# /generated
 
 GUTTER = 10          # gap between panels and around the window edge
 INSET = 14           # inner left/right margin of content inside a panel (use ONE inset per panel)
