@@ -6,6 +6,7 @@ Everything runs on Linux, Windows and macOS:
 ```
 Design_Requirements/
 ├── tokens/                   the color tokens (one JSON per theme) and build.py
+├── web/Corporate-Dystopia/   the same look as CSS, for PX5: open the .cssgen in CSS Generator, styles.css is its export
 ├── python_customtkinter/
 │   ├── PACKAGING.md          pipx install, menu entry and install.sh, for apps in either theme
 │   ├── Corporate-Dystopia/   work-tool look: gray header, blue actions, white cards
